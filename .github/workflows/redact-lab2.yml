@@ -1,0 +1,37 @@
+name: Redact Lab 02 Screenshot Identifiers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/redact-lab2.yml"
+      - "scripts/redact_lab2_screenshots.py"
+
+permissions:
+  contents: write
+
+jobs:
+  redact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install image processing dependency
+        run: python -m pip install Pillow
+      - name: Redact account and lab identifiers
+        run: python scripts/redact_lab2_screenshots.py
+      - name: Commit updated screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 02-iam-least-privilege-access/screenshots/*.png
+          if git diff --cached --quiet; then
+            echo "No screenshot changes detected."
+          else
+            git commit -m "Redact AWS account and lab identifiers from Lab 02 screenshots"
+            git push
+          fi
