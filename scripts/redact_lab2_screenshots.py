@@ -40,3 +40,5 @@ for filename in wide_header:
 for filename in account_only:
     redact(filename, "account")
 print("Redacted 9 Lab 02 screenshots; untouched overview and termination dialog.")
+
+# Re-run redaction after workflow activation.
