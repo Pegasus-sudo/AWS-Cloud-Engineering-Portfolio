@@ -1,0 +1,27 @@
+name: Correct Lab 02 Screenshot 01 Redaction
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/redact-lab2-01.yml"
+      - "scripts/redact_lab2_01.py"
+permissions:
+  contents: write
+jobs:
+  redact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m pip install Pillow
+      - run: python scripts/redact_lab2_01.py
+      - name: Commit corrected screenshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 02-iam-least-privilege-access/screenshots/01-create-support-engineers-group-ec2-readonly.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Expand redaction on Lab 02 screenshot 01"
+          git push
