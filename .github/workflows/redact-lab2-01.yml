@@ -24,4 +24,5 @@ jobs:
           git add 02-iam-least-privilege-access/screenshots/01-create-support-engineers-group-ec2-readonly.png
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Expand redaction on Lab 02 screenshot 01"
+          git pull --rebase origin main
           git push
