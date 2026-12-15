@@ -12,3 +12,5 @@ with Image.open(path) as src:
     im.save(path, format="PNG", optimize=True)
 
 # Trigger one-time correction.
+
+# Retry after syncing the repository branch.
