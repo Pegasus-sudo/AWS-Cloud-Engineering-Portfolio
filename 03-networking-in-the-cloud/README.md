@@ -39,16 +39,16 @@ The assignment scenario uses a VPC with a public subnet for the web server and a
 
 ## Selected screenshot evidence
 
-The following six screenshots are retained as the core evidence set. The filenames below are the current GitHub filenames; image redaction and consistent renaming will be handled separately.
+The following six screenshots are retained as the core evidence set. They have been renamed consistently for easier navigation. Screenshot privacy redaction remains a separate pending task.
 
 | Evidence | Screenshot |
 |---|---|
-| Assignment objectives | [Assignment task.png](./screenshots/Assignment%20task.png) |
-| Final network architecture | [Screenshot 2026-12-11 005937.png](./screenshots/Screenshot%202026-12-11%20005937.png) |
-| VPC subnet configuration | [Screenshot 2026-12-10 214603.png](./screenshots/Screenshot%202026-12-10%20214603.png) |
-| Route table configuration | [Screenshot 2026-12-10 214720.png](./screenshots/Screenshot%202026-12-10%20214720.png) |
-| Internet Gateway route | [Screenshot 2026-12-10 215000.png](./screenshots/Screenshot%202026-12-10%20215000.png) |
-| Web server security group | [Screenshot 2026-12-10 215419.png](./screenshots/Screenshot%202026-12-10%20215419.png) |
+| Assignment objectives | [01-assignment-overview.png](./screenshots/01-assignment-overview.png) |
+| Final network architecture | [02-final-network-architecture.png](./screenshots/02-final-network-architecture.png) |
+| VPC subnet configuration | [03-vpc-subnet-configuration.png](./screenshots/03-vpc-subnet-configuration.png) |
+| Route table configuration | [04-route-table-configuration.png](./screenshots/04-route-table-configuration.png) |
+| Internet Gateway route | [05-internet-gateway-route.png](./screenshots/05-internet-gateway-route.png) |
+| Web server security group | [06-web-server-security-group.png](./screenshots/06-web-server-security-group.png) |
 
 ## Security considerations
 
