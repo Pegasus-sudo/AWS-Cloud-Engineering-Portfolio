@@ -2,62 +2,67 @@
 
 ## Overview
 
-This AWS Cloud Quest assignment focused on configuring the networking components of a Virtual Private Cloud (VPC) to support controlled internet connectivity and communication between a web server and a database server.
+This AWS Cloud Quest assignment focused on configuring a Virtual Private Cloud (VPC) to support controlled internet connectivity and communication between a web server and a database server.
 
-The exercise covered VPC addressing, public and private subnets, internet gateway connectivity, route tables, and security group rules. The assignment also included a DIY challenge to allow database traffic over TCP port 3306; this challenge was completed.
+The exercise covered VPC addressing, public and private subnets, Internet Gateway connectivity, route tables, and security group rules. The DIY challenge to allow database traffic over TCP port 3306 was also completed.
 
-> **Scope note:** This is a guided AWS Cloud Quest learning exercise. It documents the configuration objectives and learner-reported completion, not a production deployment. Screenshots will be added to the `screenshots/` directory and reviewed before the evidence-based details are finalized.
+> **Learning context:** This is a guided AWS Cloud Quest exercise, documented as practical learning work rather than a production deployment.
 
-## Architecture
+## Architecture and addressing
 
-The assignment scenario uses a VPC with one public subnet hosting a web server and one private subnet hosting a database server.
+The assignment scenario uses a VPC with a public subnet for the web server and a private subnet for the database server.
 
 | Component | Address / purpose |
 |---|---|
 | VPC | `10.10.0.0/16` |
 | Public subnet | `10.10.0.0/24` — web server |
 | Private subnet | `10.10.2.0/24` — database server |
-| Internet Gateway | Provides the VPC's internet gateway attachment |
-| Route table | Directs internet-bound traffic toward the Internet Gateway for the public subnet |
-| Security groups | Control inbound traffic to the web and database servers |
+| Internet Gateway | Internet connectivity for the VPC |
+| Route tables | Direct traffic according to subnet routing requirements |
+| Security groups | Control inbound and outbound traffic to the server tiers |
 
 ### Intended traffic flow
 
-1. Internet-bound traffic reaches the VPC through the Internet Gateway.
-2. The public subnet hosts the web server and permits the application traffic required by the scenario (shown as port 80 in the assignment diagram).
+1. Internet-bound traffic enters or leaves the public subnet through the Internet Gateway route.
+2. The web server resides in the public subnet and handles the application-facing traffic.
 3. The web server communicates with the database server in the private subnet over TCP port 3306.
-4. Security group rules restrict which traffic is allowed to reach each server.
+4. Security group rules control which traffic is permitted between the tiers.
 
-## Tasks covered
+## Work completed
 
-- Explored the components that make up an Amazon VPC.
-- Configured a route table associated with a subnet.
-- Configured a route for internet-bound traffic through an Internet Gateway.
-- Configured inbound security group rules to control access.
-- Completed the DIY challenge by changing security group rules to allow traffic over TCP port 3306 into the database server.
+- Explored the components of an Amazon VPC.
+- Worked with the VPC and subnet IPv4 CIDR ranges.
+- Configured subnet routing using route tables.
+- Configured internet-bound routing through an Internet Gateway.
+- Configured inbound security group rules.
+- Completed the DIY challenge to allow database traffic over TCP port 3306.
+
+## Selected screenshot evidence
+
+The following six screenshots are retained as the core evidence set. The filenames below are the current GitHub filenames; image redaction and consistent renaming will be handled separately.
+
+| Evidence | Screenshot |
+|---|---|
+| Assignment objectives | [Assignment task.png](./screenshots/Assignment%20task.png) |
+| Final network architecture | [Screenshot 2026-12-11 005937.png](./screenshots/Screenshot%202026-12-11%20005937.png) |
+| VPC subnet configuration | [Screenshot 2026-12-10 214603.png](./screenshots/Screenshot%202026-12-10%20214603.png) |
+| Route table configuration | [Screenshot 2026-12-10 214720.png](./screenshots/Screenshot%202026-12-10%20214720.png) |
+| Internet Gateway route | [Screenshot 2026-12-10 215000.png](./screenshots/Screenshot%202026-12-10%20215000.png) |
+| Web server security group | [Screenshot 2026-12-10 215419.png](./screenshots/Screenshot%202026-12-10%20215419.png) |
 
 ## Security considerations
 
-- A public/private subnet separation helps keep the database tier off direct public-subnet placement.
-- Security groups should permit only the required application traffic.
-- Database access should be limited to the web-server tier rather than opened broadly to the internet. The exact source configuration will be confirmed against the uploaded screenshots.
-- Route-table associations and routes should be reviewed to ensure only the intended subnet has the required internet path.
+- Separating the web and database tiers into public and private subnets is a foundational network segmentation pattern.
+- Security groups should allow only the traffic required by the application.
+- Database access should be scoped to the web-server tier rather than exposed broadly to the internet.
+- Route-table associations and routes should be checked to ensure internet access is limited to the intended subnet.
 
-## Evidence
-
-Screenshots are pending upload. Once added, this section will link to the evidence and distinguish visible configuration from any outcomes reported separately.
-
-Expected evidence includes:
-- VPC and subnet configuration
-- Route table and Internet Gateway configuration
-- Web-server security group rules
-- Database security group rule for TCP 3306
-- DIY challenge completion
+The TCP 3306 DIY challenge completion is learner-confirmed. The exact database security group source rule should be treated as not independently verified until its dedicated screenshot is reviewed.
 
 ## Key concepts practiced
 
-Amazon VPC · IPv4 CIDR addressing · Public and private subnets · Internet Gateway · Route tables · Security groups · Tiered application networking · Database access control
+Amazon VPC · IPv4 CIDR addressing · Public and private subnets · Internet Gateway · Route tables · Security groups · Network segmentation · Database connectivity
 
-## Learning context
+## Scope and transparency
 
-Completed as part of the **Networking in the Cloud** quest in AWS Cloud Quest. This documentation is intended to explain the networking concepts and configuration work represented by the assignment. It should not be interpreted as evidence of a production environment.
+This project represents a guided AWS Cloud Quest learning exercise. It demonstrates familiarity with the listed AWS networking concepts and the completion of the assignment's DIY challenge; it is not presented as a production deployment or professional work experience.
