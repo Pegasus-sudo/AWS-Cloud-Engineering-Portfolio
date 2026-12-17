@@ -10,6 +10,7 @@ Each entry includes technical context, implementation notes, architecture explan
 |---|---|---|---|
 | 01 | [Amazon S3 Static Website Hosting](./01-s3-static-website-hosting/) | Amazon S3, static website hosting, bucket policies, public access, SSE-S3 | Completed and documented |
 | 02 | [AWS IAM Least-Privilege Access Control](./02-iam-least-privilege-access/) | IAM users and groups, managed policies, EC2 read-only access, RDS read-only access, authorization testing | Completed and documented |
+| 03 | [Networking in the Cloud: VPC Networking](./03-networking-in-the-cloud/) | Amazon VPC, CIDR addressing, public and private subnets, Internet Gateway, route tables, security groups, TCP 3306 database access | README added; screenshots pending |
 
 ## Featured technical work
 
@@ -29,11 +30,20 @@ Created an IAM user group named `SupportEngineers`, added the support engineer u
 
 [View project documentation and evidence](./02-iam-least-privilege-access/)
 
+### 03 — Networking in the Cloud: VPC Networking
+
+Worked through an AWS Cloud Quest networking assignment using a VPC with separate public and private subnets. The task covered route-table configuration, Internet Gateway routing, and security group rules for controlled connectivity between a web server and a database server. The DIY challenge to allow database traffic over TCP port 3306 was completed.
+
+**Key areas:** VPC design · IPv4 CIDR addressing · Public and private subnets · Internet Gateway · Route tables · Security groups · Database connectivity
+
+[View project documentation](./03-networking-in-the-cloud/)
+
 ## Skills and services explored
 
 - **Compute and storage:** Amazon EC2, Amazon S3
+- **Networking:** Amazon VPC, IPv4 CIDR addressing, public and private subnets, Internet Gateway, route tables
 - **Databases:** Amazon RDS
-- **Identity and security:** AWS IAM, IAM users and groups, managed policies, bucket policies, public-access controls
+- **Identity and security:** AWS IAM, IAM users and groups, managed policies, security groups, bucket policies, public-access controls
 - **Cloud operations concepts:** service configuration, access validation, security review, and technical documentation
 
 This list reflects the services and concepts represented in the projects documented so far; it is not an exhaustive list of AWS services or a claim of production experience.
@@ -48,6 +58,10 @@ This list reflects the services and concepts represented in the projects documen
 ├── 02-iam-least-privilege-access/
 │   ├── README.md
 │   └── screenshots/
+├── 03-networking-in-the-cloud/
+│   ├── README.md
+│   └── screenshots/
+│       └── README.md
 └── README.md
 ```
 
