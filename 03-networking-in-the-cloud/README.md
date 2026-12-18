@@ -17,51 +17,56 @@ The assignment scenario uses a VPC with a public subnet for the web server and a
 | VPC | `10.10.0.0/16` |
 | Public subnet | `10.10.0.0/24` — web server |
 | Private subnet | `10.10.2.0/24` — database server |
-| Internet Gateway | Internet connectivity for the VPC |
+| Internet Gateway | Internet connectivity for the public subnet |
+| NAT gateway | Outbound internet connectivity for private-subnet resources, where configured |
 | Route tables | Direct traffic according to subnet routing requirements |
 | Security groups | Control inbound and outbound traffic to the server tiers |
 
 ### Intended traffic flow
 
-1. Internet-bound traffic enters or leaves the public subnet through the Internet Gateway route.
-2. The web server resides in the public subnet and handles the application-facing traffic.
-3. The web server communicates with the database server in the private subnet over TCP port 3306.
-4. Security group rules control which traffic is permitted between the tiers.
+1. Internet-bound traffic for the public subnet follows the route to the Internet Gateway.
+2. The web server resides in the public subnet and handles application-facing traffic.
+3. The private subnet uses a NAT gateway route for outbound internet access, as shown in the route-table evidence.
+4. The web server is intended to communicate with the database server over TCP port 3306.
+5. Security group rules control which traffic is permitted between the tiers.
 
 ## Work completed
 
 - Explored the components of an Amazon VPC.
-- Worked with the VPC and subnet IPv4 CIDR ranges.
+- Worked with VPC and subnet IPv4 CIDR ranges.
 - Configured subnet routing using route tables.
 - Configured internet-bound routing through an Internet Gateway.
-- Configured inbound security group rules.
+- Reviewed the web server security group inbound HTTP rule.
 - Completed the DIY challenge to allow database traffic over TCP port 3306.
 
-## Selected screenshot evidence
+## Screenshot evidence
 
-The following six screenshots are retained as the core evidence set. They have been renamed consistently for easier navigation. Screenshot privacy redaction remains a separate pending task.
+The six screenshots below are the selected evidence set for this project.
 
 | Evidence | Screenshot |
 |---|---|
 | Assignment objectives | [01-assignment-overview.png](./screenshots/01-assignment-overview.png) |
 | Final network architecture | [02-final-network-architecture.png](./screenshots/02-final-network-architecture.png) |
-| VPC subnet configuration | [03-vpc-subnet-configuration.png](./screenshots/03-vpc-subnet-configuration.png) |
-| Route table configuration | [04-route-table-configuration.png](./screenshots/04-route-table-configuration.png) |
-| Internet Gateway route | [05-internet-gateway-route.png](./screenshots/05-internet-gateway-route.png) |
-| Web server security group | [06-web-server-security-group.png](./screenshots/06-web-server-security-group.png) |
+| Web server security group HTTP inbound rule | [03-web-server-security-group-http-rule.png](./screenshots/03-web-server-security-group-http-rule.png) |
+| Web server subnet details | [04-web-server-subnet-details.png](./screenshots/04-web-server-subnet-details.png) |
+| Route table with NAT gateway route | [05-route-table-nat-route.png](./screenshots/05-route-table-nat-route.png) |
+| Public route table with Internet Gateway route | [06-public-route-table-internet-gateway-route.png](./screenshots/06-public-route-table-internet-gateway-route.png) |
 
-## Security considerations
+The security group screenshot shows inbound HTTP traffic on TCP port 80 with source `0.0.0.0/0` (Anywhere-IPv4). This is broad public access and should be treated as an exercise configuration, not a universal production recommendation.
 
-- Separating the web and database tiers into public and private subnets is a foundational network segmentation pattern.
-- Security groups should allow only the traffic required by the application.
+## Security considerations and verification notes
+
+- Separating web and database tiers into public and private subnets is a foundational network segmentation pattern.
+- The shown HTTP rule permits traffic from any IPv4 address. In production, restrict inbound access where the application architecture allows.
+- The private-subnet route shown in the evidence uses a NAT gateway for outbound routing; a NAT gateway does not provide unsolicited inbound internet access to private instances.
 - Database access should be scoped to the web-server tier rather than exposed broadly to the internet.
 - Route-table associations and routes should be checked to ensure internet access is limited to the intended subnet.
 
-The TCP 3306 DIY challenge completion is learner-confirmed. The exact database security group source rule should be treated as not independently verified until its dedicated screenshot is reviewed.
+The TCP 3306 DIY challenge completion is learner-confirmed. The newly uploaded security group screenshot shows the web server's HTTP rule, not the database security group's TCP 3306 source rule. Therefore, the exact database security group source rule remains not independently verified by the current screenshot set.
 
 ## Key concepts practiced
 
-Amazon VPC · IPv4 CIDR addressing · Public and private subnets · Internet Gateway · Route tables · Security groups · Network segmentation · Database connectivity
+Amazon VPC · IPv4 CIDR addressing · Public and private subnets · Internet Gateway · NAT gateway · Route tables · Security groups · Network segmentation · Database connectivity
 
 ## Scope and transparency
 
