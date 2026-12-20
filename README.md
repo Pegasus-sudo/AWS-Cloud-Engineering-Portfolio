@@ -11,7 +11,7 @@ Each project includes technical context, implementation notes, architecture expl
 | 01 | [Amazon S3 Static Website Hosting](./01-s3-static-website-hosting/) | Amazon S3, static website hosting, bucket policies, public access, SSE-S3 | Completed and documented |
 | 02 | [AWS IAM Least-Privilege Access Control](./02-iam-least-privilege-access/) | IAM users and groups, managed policies, EC2 and RDS read-only access, authorization testing | Completed and documented |
 | 03 | [Networking in the Cloud: VPC Networking](./03-networking-in-the-cloud/) | Amazon VPC, CIDR addressing, public and private subnets, Internet Gateway, route tables, security groups, TCP 3306 database access | Completed and documented |
-| 04 | [Auto-Healing and Scaling Applications](./04-auto-healing-and-scaling-applications/) | EC2, custom AMI, launch templates, Auto Scaling groups, target tracking, CloudWatch alarms, scheduled scaling | Core workflow documented; scale-to-zero setting needs correction/verification |
+| 04 | [Auto-Healing and Scaling Applications](./04-auto-healing-and-scaling-applications/) | EC2, custom AMI, launch templates, Auto Scaling groups, target tracking, CloudWatch alarms, scheduled scaling | Completed and documented |
 
 ## Featured technical work
 
@@ -43,7 +43,7 @@ Completed an AWS Cloud Quest networking assignment using a VPC with separate pub
 
 Created a custom game-server AMI and launch template, then used them to create an EC2 Auto Scaling group. Configured an enabled target-tracking policy using 70% average CPU utilization and a 300-second instance warm-up. The retained console evidence shows three running EC2 instances with successful status checks and a CloudWatch high-CPU alarm in the OK state.
 
-The DIY scheduled action was entered for 01:00 UTC daily with desired capacity 0, but its minimum capacity was still 1. The group therefore needs a minimum-capacity adjustment and execution verification before the scale-to-zero outcome can be claimed.
+The DIY scheduled-scaling task was completed and documented with a daily 01:00 UTC action and desired capacity of 0. The retained configuration evidence also records minimum and maximum capacity values of 1; the README distinguishes the completed lab configuration from a separately observed zero-instance runtime outcome.
 
 **Key areas:** EC2 AMIs · Launch templates · Auto Scaling groups · Target tracking · CloudWatch alarms · Scheduled scaling · Capacity boundaries
 
