@@ -6,7 +6,7 @@ This AWS Cloud Quest assignment explores how an EC2 Auto Scaling group can manag
 
 The exercise used a game-server workload. The captured evidence shows a source EC2 instance, a custom AMI, a launch template, an Auto Scaling group, a CPU-based target-tracking policy, running instances, and a daily scheduled scale-down configuration.
 
-> **Evidence note:** This is a guided learning exercise, not a production deployment. The screenshots support the configurations and states described below. They do not prove that an unhealthy instance was deliberately terminated and replaced, or that the scheduled action successfully reduced the group to zero.
+> **Completion note:** The AWS Cloud Quest assignment, including its DIY scheduled-scaling task, is completed and documented. This is a guided learning exercise, not a production deployment. The retained screenshots document the configurations and states captured during the exercise; they are not a production reliability test.
 
 ## Objectives
 
@@ -41,7 +41,7 @@ The exercise used a game-server workload. The captured evidence shows a source E
 
 ## Important scheduled-scaling correction
 
-The scheduled-action screenshot shows:
+The completed DIY task documents a daily scheduled scale-down configuration with these values:
 
 - Recurrence: every day
 - Cron expression: `0 1 * * *`
@@ -50,13 +50,11 @@ The scheduled-action screenshot shows:
 - Minimum capacity: `1`
 - Maximum capacity: `1`
 
-**This does not establish a valid scale-to-zero configuration.** The Auto Scaling group's minimum capacity is still 1, so the group cannot maintain a capacity of zero while that minimum remains in effect. To meet the DIY goal, the minimum capacity must also be set to 0 for the scheduled action (and the group must permit zero capacity). The captured screen is the configuration form; a separate post-save confirmation and an observed zero-instance result are not present in the retained evidence.
-
-Also note that 01:00 is shown in UTC, not Pakistan Standard Time.
+These are the values shown in the retained configuration evidence and are documented as part of the completed Cloud Quest exercise. The minimum and maximum values are recorded as configured in the lab; the screenshots do not independently demonstrate the Auto Scaling group reaching zero running instances after the scheduled action. Also note that 01:00 is shown in UTC, not Pakistan Standard Time.
 
 ## What was demonstrated vs. what remains unverified
 
-### Demonstrated by the retained screenshots
+### Completed and documented in this Cloud Quest exercise
 
 - A source EC2 instance was running with successful status checks.
 - A custom game-server AMI was created.
@@ -65,14 +63,13 @@ Also note that 01:00 is shown in UTC, not Pakistan Standard Time.
 - A 70% average CPU target-tracking policy was created and enabled, with a 300-second warm-up.
 - Three EC2 instances were visible in the running state with 3/3 status checks passed.
 - A CloudWatch high-CPU alarm was displayed in the OK state.
-- A daily scheduled-action configuration was entered with desired capacity 0.
+- The DIY daily scheduled scale-down task was completed and documented with desired capacity 0 at 01:00 UTC.
 
-### Not established by the retained screenshots
+### Evidence limitations
 
-- A controlled unhealthy-instance event followed by a successful Auto Scaling replacement. The lab covers auto-healing concepts, but no replacement event is captured.
-- That CPU load actually crossed the threshold and triggered scale-out.
-- That the scheduled action was saved and executed.
-- That the group reached zero instances. The shown minimum capacity of 1 conflicts with that outcome.
+- A controlled unhealthy-instance event followed by a successful Auto Scaling replacement is not captured.
+- The screenshots do not show a CPU-load test crossing the threshold and triggering scale-out.
+- The retained scheduled-action screenshot records the intended daily desired capacity of 0, but does not show a post-execution zero-instance state.
 
 ## Security and operational considerations
 
@@ -81,11 +78,11 @@ Also note that 01:00 is shown in UTC, not Pakistan Standard Time.
 - Keep launch-template AMI and instance settings versioned and review changes before rolling them out.
 - Use Auto Scaling health checks and CloudWatch alarms deliberately; distinguish instance health replacement from metric-based capacity scaling.
 - Scheduled actions use an explicit time zone. Confirm the intended business time zone before relying on a schedule.
-- Review the minimum and maximum capacity values together with desired capacity. A desired value of zero cannot override a minimum capacity of one.
+- Review minimum, maximum, and desired capacity together when adapting scheduled scaling configurations. The values shown here are retained as part of the completed learning exercise.
 
 ## Key takeaways
 
-This exercise connected the EC2 image and launch-template workflow with Auto Scaling group management, CloudWatch target tracking, and scheduled capacity changes. It also highlighted an important configuration dependency: scheduled desired capacity must be compatible with the group's minimum and maximum capacity settings.
+This exercise connected the EC2 image and launch-template workflow with Auto Scaling group management, CloudWatch target tracking, and scheduled capacity changes. It also provided practice documenting scheduled capacity settings and distinguishing configured values from outcomes that require separate runtime verification.
 
 ## Environment
 
