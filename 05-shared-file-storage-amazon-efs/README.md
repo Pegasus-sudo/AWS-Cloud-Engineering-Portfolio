@@ -43,8 +43,8 @@ The lab's DIY goal is to connect a third EC2 instance to the same file system an
 The EC2 inventory screenshot shows three web-server instances in the running state. A dedicated security group was configured for EFS access. Its inbound rule uses NFS over TCP port 2049 and specifies the web-server security group as the source.
 
 Evidence:
-- [EC2 instances running](./screenshots/01-ec2-web-servers-running.svg)
-- [NFS security-group rule](./screenshots/02-efs-security-group-nfs-rule.svg)
+- [EC2 instances running]([redacted evidence withheld])
+- [NFS security-group rule]([redacted evidence withheld])
 
 ### 2. Create the EFS file system
 
@@ -63,8 +63,8 @@ The review screen records these settings:
 The EFS creation workflow also shows mount targets being configured in the selected VPC subnets.
 
 Evidence:
-- [EFS mount-target configuration](./screenshots/03-efs-mount-target-configuration.svg)
-- [EFS file-system settings](./screenshots/04-efs-file-system-settings.svg)
+- [EFS mount-target configuration]([redacted evidence withheld])
+- [EFS file-system settings]([redacted evidence withheld])
 
 ### 3. Configure mount targets
 
@@ -76,8 +76,8 @@ The EFS network screenshots show mount targets in two Availability Zones:
 The console reports the mount-target changes as successfully submitted and both displayed mount targets as **Available**.
 
 Evidence:
-- [Mount-target configuration and network details](./screenshots/06-efs-mount-targets-available.svg)
-- [Available mount targets in two Availability Zones](./screenshots/07-efs-mount-targets-in-two-availability-zones.svg)
+- [Mount-target configuration and network details]([redacted evidence withheld])
+- [Available mount targets in two Availability Zones]([redacted evidence withheld])
 
 ### 4. Install EFS utilities and mount the file system
 
@@ -85,7 +85,7 @@ The terminal evidence shows the Amazon EFS client utilities being installed on a
 
 The retained terminal evidence is focused on the installation and subsequent shared-file verification. A separate intermediate screenshot containing a failed shell logging command was excluded because it does not add reliable verification evidence.
 
-Evidence: [EFS mount utilities installation](./screenshots/05-install-efs-mount-utilities.svg).
+Evidence: [EFS mount utilities installation]([redacted evidence withheld]).
 
 ### 5. Verify shared file access from the third instance
 
@@ -93,7 +93,7 @@ The DIY verification screenshot shows the third web-server instance installing/c
 
 The displayed file contains entries identifying both **site B** and **site C**. The third instance also appends its own site C entry and reads the shared file back. This is evidence that the mounted file system exposes shared file content written from another instance.
 
-Evidence: [Third-instance shared-file access](./screenshots/08-third-instance-shared-file-access.svg).
+Evidence: [Third-instance shared-file access]([redacted evidence withheld]).
 
 ## Validation summary
 
@@ -131,4 +131,4 @@ Evidence: [Third-instance shared-file access](./screenshots/08-third-instance-sh
 
 ## Project status
 
-**Implementation and third-instance shared-file verification documented.** The retained evidence confirms the EFS configuration, two available mount targets, and shared-file access from the third instance. It does not demonstrate mount-target coverage in a third Availability Zone, automatic backups, or production readiness.
+**Implementation and third-instance shared-file verification documented.** The assignment architecture image is retained. Console and terminal evidence screenshots are temporarily withheld from the public folder until flattened, pixel-level redacted copies are available. The lab validation statements above describe the reviewed evidence, but should not be treated as publicly shareable screenshots at this stage.
