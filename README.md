@@ -12,7 +12,7 @@ Each project includes technical context, implementation notes, architecture expl
 | 02 | [AWS IAM Least-Privilege Access Control](./02-iam-least-privilege-access/) | IAM users and groups, managed policies, EC2 and RDS read-only access, authorization testing | Completed and documented |
 | 03 | [Networking in the Cloud: VPC Networking](./03-networking-in-the-cloud/) | Amazon VPC, CIDR addressing, public and private subnets, Internet Gateway, route tables, security groups, TCP 3306 database access | Completed and documented |
 | 04 | [Auto-Healing and Scaling Applications](./04-auto-healing-and-scaling-applications/) | EC2, custom AMI, launch templates, Auto Scaling groups, target tracking, CloudWatch alarms, scheduled scaling | Completed and documented |
-| 05 | [File Systems in the Cloud: Amazon EFS](./05-shared-file-storage-amazon-efs/) | Amazon EFS, EC2, EFS mount targets, NFS, shared file access across instances | Assignment documented; lab pending |
+| 05 | [File Systems in the Cloud: Amazon EFS](./05-shared-file-storage-amazon-efs/) | Amazon EFS, EC2, EFS mount targets, NFS, shared file access across instances | Implemented and documented |
 
 ## Featured technical work
 
@@ -50,10 +50,20 @@ The DIY scheduled-scaling task was completed and documented with a daily 01:00 U
 
 [View Project 04 documentation and selected screenshots](./04-auto-healing-and-scaling-applications/)
 
+### 05 — File Systems in the Cloud: Amazon EFS
+
+Created an encrypted Amazon EFS file system in a VPC, configured mount targets in two Availability Zones, and prepared EC2 security-group access for NFS traffic on TCP port 2049. Installed the EFS mount utilities on Linux instances and used the EFS mount helper with TLS and IAM mount options. The DIY evidence shows a third EC2 instance mounting the shared file system and reading a log containing entries from another instance.
+
+The captured file-system configuration shows General Purpose performance mode, Bursting throughput mode, encryption at rest enabled, and automatic backups disabled. The screenshots demonstrate two Availability Zones with available mount targets; they do not establish mount-target coverage in a third Availability Zone.
+
+**Key areas:** Amazon EFS · EFS mount targets · EC2 · NFS / TCP 2049 · Linux mount helper · TLS and IAM mount options · Shared file access
+
+[View Project 05 documentation and selected screenshots](./05-shared-file-storage-amazon-efs/)
+
 ## Skills and services explored
 
 - **Compute and scaling:** Amazon EC2, AMIs, launch templates, Auto Scaling groups, target-tracking policies, scheduled scaling
-- **Storage:** Amazon S3, EBS concepts
+- **Storage:** Amazon S3, Amazon EFS, EBS concepts
 - **Networking:** Amazon VPC, IPv4 CIDR addressing, public and private subnets, Internet Gateway, route tables, security groups
 - **Databases:** Amazon RDS
 - **Monitoring and operations:** Amazon CloudWatch alarms, capacity management, service configuration, access validation

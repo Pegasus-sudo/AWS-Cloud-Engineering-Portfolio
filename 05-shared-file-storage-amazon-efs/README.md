@@ -2,98 +2,133 @@
 
 ## Overview
 
-This project documents an AWS Skill Builder assignment focused on implementing Amazon Elastic File System (Amazon EFS) as shared file storage for multiple Amazon EC2 instances.
+This project documents an AWS Skill Builder exercise that uses Amazon Elastic File System (Amazon EFS) to provide shared file storage for multiple Amazon EC2 instances.
 
-The assignment scenario asks for a fully managed file system that can be accessed by web servers located in multiple Availability Zones. The intended outcome is for multiple EC2 instances to mount the same EFS file system and share files.
+The lab creates an encrypted EFS file system in a VPC, configures mount targets in two Availability Zones, installs the EFS mount utilities on Linux instances, and verifies shared file access through a common log file.
 
-> **Project status:** Assignment brief received. Implementation and screenshot evidence have not yet been provided or verified. This README will be completed as the lab is performed.
+> **Scope:** This is a guided learning exercise. The implementation and verification statements below are limited to the retained console and terminal evidence; this is not a production deployment.
 
 ## Assignment scenario
 
-The AWS Solution Center request is to implement Amazon EFS so that a shared file system can be accessed across multiple branch locations.
+The AWS Solution Center request is to provide a managed file system that can be accessed by web servers across multiple locations. The assignment diagram depicts three web servers in separate Availability Zones, each connecting to the same EFS file system through a mount target. Each server writes its own entry to a shared `data/access.log` file.
 
-The supplied assignment diagram shows three web-server instances in separate Availability Zones within a VPC. Each server connects to the same Amazon EFS file system through an EFS mount target. The diagram also illustrates each server writing a distinct entry to a shared `data/access.log` file.
+The lab's DIY goal is to connect a third EC2 instance to the same file system and verify that it can access files created by another instance.
 
-## Practice lab goals
+![AWS Skill Builder assignment architecture](./screenshots/00-assignment-architecture.svg)
 
-1. Launch and configure an Amazon EFS file system.
-2. Mount the file system to an Amazon EC2 instance.
-3. Connect a second EC2 instance to the same file system.
-4. Share files between the two EC2 instances.
+## Objectives
 
-## DIY goals
+- Create and configure an Amazon EFS file system.
+- Configure mount targets for EC2 connectivity within the VPC.
+- Allow NFS traffic from the intended EC2 security group.
+- Install EFS mount utilities on Linux EC2 instances.
+- Mount the same file system from multiple instances.
+- Verify cross-instance file access, including the third-instance DIY task.
 
-1. Mount an EFS endpoint to a third EC2 instance.
-2. Test that files are accessible from that EC2 instance.
+## Services and components
 
-## Architecture and services
-
-| Component | AWS service / concept | Purpose |
+| Component | Service / feature | Role |
 |---|---|---|
-| Virtual network | Amazon VPC | Network boundary for the EC2 instances and EFS mount targets |
-| Compute | Amazon EC2 | Hosts the web-server instances that access shared storage |
-| Shared file storage | Amazon EFS | Provides a common file system for multiple EC2 instances |
-| Network access | EFS mount targets | Provide network endpoints for mounting EFS within Availability Zones |
-| File access | NFS client / mount | Connects the Linux instances to the shared file system |
+| Virtual network | Amazon VPC | Network boundary for EC2 instances and EFS mount targets |
+| Compute | Amazon EC2 | Linux web-server instances accessing shared storage |
+| Shared storage | Amazon EFS | Managed NFS file system shared across instances |
+| Network endpoints | EFS mount targets | Provide connectivity to the file system from VPC subnets |
+| Network control | EC2 security groups | Restrict NFS access to the required source |
+| Client software | Amazon EFS mount helper / NFS utilities | Mount the EFS file system on Linux |
 
-The assignment illustration depicts three Availability Zones (A, B, and C), each with a web server and an EFS mount target. Actual Availability Zone count, mount-target placement, security-group rules, and instance configuration will be documented from the completed lab evidence rather than assumed from the illustration.
+## Implementation
 
-## Planned implementation workflow
+### 1. Review the EC2 environment and prepare network access
 
-The following is the workflow implied by the assignment. Actual configuration values and command details will be added after the lab is completed.
+The EC2 inventory screenshot shows three web-server instances in the running state. A dedicated security group was configured for EFS access. Its inbound rule uses NFS over TCP port 2049 and specifies the web-server security group as the source.
 
-### 1. Create and configure Amazon EFS
+Evidence:
+- [EC2 instances running](./screenshots/01-ec2-web-servers-running.svg)
+- [NFS security-group rule](./screenshots/02-efs-security-group-nfs-rule.svg)
 
-- Create an EFS file system.
-- Review its network and mount-target configuration.
-- Confirm the required connectivity between the EC2 instances and EFS.
+### 2. Create the EFS file system
 
-### 2. Mount EFS on the first EC2 instance
+The file system was created with the name `PetModels-EFS-1` in the `PetModels` VPC.
 
-- Prepare the EC2 instance for NFS-based mounting.
-- Mount the EFS file system.
-- Verify that the mounted file system is accessible.
+The review screen records these settings:
 
-### 3. Connect a second EC2 instance
+| Setting | Captured value |
+|---|---|
+| Performance mode | General Purpose |
+| Throughput mode | Bursting |
+| Encryption at rest | Enabled |
+| Automatic backups | Disabled |
+| Availability | Regional |
 
-- Configure the second EC2 instance to access the same EFS file system.
-- Mount the shared file system.
-- Create or access a test file to demonstrate shared storage.
+The EFS creation workflow also shows mount targets being configured in the selected VPC subnets.
 
-### 4. Complete the DIY third-instance challenge
+Evidence:
+- [EFS mount-target configuration](./screenshots/03-efs-mount-target-configuration.svg)
+- [EFS file-system settings](./screenshots/04-efs-file-system-settings.svg)
 
-- Connect a third EC2 instance to the same EFS file system.
-- Verify that the test data created from another instance is accessible.
+### 3. Configure mount targets
 
-## Evidence
+The EFS network screenshots show mount targets in two Availability Zones:
 
-Screenshots will be added to the [screenshots](./screenshots/) directory after the lab is performed and reviewed.
+- `us-east-1a`
+- `us-east-1b`
 
-Planned evidence categories:
-- Assignment overview and architecture.
-- EFS file-system configuration and mount targets.
-- EC2 instance configuration.
-- EFS mount commands and successful mount output.
-- Shared-file creation and cross-instance access.
-- Third-instance DIY verification.
+The console reports the mount-target changes as successfully submitted and both displayed mount targets as **Available**.
+
+Evidence:
+- [Mount-target configuration and network details](./screenshots/06-efs-mount-targets-available.svg)
+- [Available mount targets in two Availability Zones](./screenshots/07-efs-mount-targets-in-two-availability-zones.svg)
+
+### 4. Install EFS utilities and mount the file system
+
+The terminal evidence shows the Amazon EFS client utilities being installed on an Amazon Linux EC2 instance. The command history then shows the file system being mounted with the EFS mount helper using TLS and IAM mount options at the `/data` directory.
+
+The retained terminal evidence is focused on the installation and subsequent shared-file verification. A separate intermediate screenshot containing a failed shell logging command was excluded because it does not add reliable verification evidence.
+
+Evidence: [EFS mount utilities installation](./screenshots/05-install-efs-mount-utilities.svg).
+
+### 5. Verify shared file access from the third instance
+
+The DIY verification screenshot shows the third web-server instance installing/checking the EFS utilities, mounting the same EFS file system at `/data`, and reading the shared `efs-1-setup.log` file.
+
+The displayed file contains entries identifying both **site B** and **site C**. The third instance also appends its own site C entry and reads the shared file back. This is evidence that the mounted file system exposes shared file content written from another instance.
+
+Evidence: [Third-instance shared-file access](./screenshots/08-third-instance-shared-file-access.svg).
+
+## Validation summary
+
+| Validation item | Evidence-based result |
+|---|---|
+| Three EC2 web-server instances provisioned | EC2 inventory shows three instances in Running state |
+| EFS file system created | Console reports successful creation and shows the file system |
+| Encryption at rest | Enabled in the file-system review screen |
+| Performance and throughput modes | General Purpose and Bursting shown in review screen |
+| NFS network rule | Security-group configuration shows NFS / TCP 2049 with a security-group source |
+| Mount targets configured | Two Availability Zones are shown |
+| Mount targets available | Console shows Available state for the displayed targets |
+| EFS utilities installed | Terminal output shows `amazon-efs-utils` installation |
+| Third-instance shared access | Shared log contains entries from site B and site C |
 
 ## Security and operational considerations
 
-- Restrict EFS network access to the required NFS traffic (TCP 2049) from the intended EC2 security group.
-- Avoid exposing NFS access broadly to the internet or unrelated network ranges.
-- Use least-privilege security-group rules and review the VPC/subnet placement of mount targets.
-- Do not commit AWS account IDs, lab identifiers, public IP addresses, credentials, or other sensitive values in screenshots.
-- Consider encryption at rest and encryption in transit settings when documenting the actual file-system configuration.
-- Remove temporary resources after the exercise if they are no longer needed, to avoid unnecessary charges.
+- **NFS access:** Restrict inbound TCP 2049 to the EC2 security group that requires EFS access. Avoid broad CIDR ranges or public exposure.
+- **Encryption:** The captured file-system settings show encryption at rest enabled. Consider and verify encryption in transit for client connections; the terminal mount command includes the `tls` option.
+- **IAM authorization:** The mount command includes the `iam` option. Ensure the instance role and EFS file-system policy grant only the required client permissions.
+- **Backups:** Automatic backups are shown as disabled in the captured configuration. Enable and test an appropriate backup policy for workloads that require recovery.
+- **Availability:** The evidence shows mount targets in two Availability Zones, not all three zones depicted in the assignment diagram. Do not claim three-AZ mount-target coverage from this evidence.
+- **Sanitization:** Before using the console and terminal screenshots in a public portfolio, redact AWS account IDs, lab/session identifiers, instance IDs, and any other environment-specific identifiers that should not be disclosed.
+- **Cost management:** Remove temporary EC2 and EFS resources when the lab is complete if they are no longer required.
 
-## Key concepts
+## Key concepts practiced
 
-- Managed shared file storage with Amazon EFS.
-- EC2 integration with NFS-based storage.
-- EFS mount targets and Availability Zone placement.
-- Shared file access across multiple compute instances.
-- Network access control for file-system traffic.
+- Managed shared file storage with Amazon EFS
+- EFS mount targets and Availability Zone placement
+- EC2 security groups and NFS access on TCP 2049
+- Linux EFS mount utilities and mount commands
+- TLS and IAM mount options
+- Cross-instance shared file access
+- Evidence-based validation and security review
 
 ## Project status
 
-**Planned — assignment brief documented; lab implementation, verification, and screenshots are pending.**
+**Implementation and third-instance shared-file verification documented.** The retained evidence confirms the EFS configuration, two available mount targets, and shared-file access from the third instance. It does not demonstrate mount-target coverage in a third Availability Zone, automatic backups, or production readiness.
