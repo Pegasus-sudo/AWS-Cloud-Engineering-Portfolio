@@ -12,6 +12,7 @@ Each project includes technical context, implementation notes, architecture expl
 | 02 | [AWS IAM Least-Privilege Access Control](./02-iam-least-privilege-access/) | IAM users and groups, managed policies, EC2 and RDS read-only access, authorization testing | Completed and documented |
 | 03 | [Networking in the Cloud: VPC Networking](./03-networking-in-the-cloud/) | Amazon VPC, CIDR addressing, public and private subnets, Internet Gateway, route tables, security groups, TCP 3306 database access | Completed and documented |
 | 04 | [Auto-Healing and Scaling Applications](./04-auto-healing-and-scaling-applications/) | EC2, custom AMI, launch templates, Auto Scaling groups, target tracking, CloudWatch alarms, scheduled scaling | Completed and documented |
+| 05 | [File Systems in the Cloud: Amazon EFS](./05-shared-file-storage-amazon-efs/) | Amazon EFS, EC2, EFS mount targets, NFS, shared file access across instances | Assignment documented; lab pending |
 
 ## Featured technical work
 
@@ -76,7 +77,7 @@ This list reflects the services and concepts represented in the projects documen
 ├── 04-auto-healing-and-scaling-applications/
 │   ├── README.md
 │   └── screenshots/
-└── README.md
+├── 05-shared-file-storage-amazon-efs/\n│   ├── README.md\n│   └── screenshots/\n└── README.md
 ```
 
 ## Documentation approach
