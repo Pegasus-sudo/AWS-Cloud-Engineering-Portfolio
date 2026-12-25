@@ -87,7 +87,10 @@ This list reflects the services and concepts represented in the projects documen
 ├── 04-auto-healing-and-scaling-applications/
 │   ├── README.md
 │   └── screenshots/
-├── 05-shared-file-storage-amazon-efs/\n│   ├── README.md\n│   └── screenshots/\n└── README.md
+├── 05-shared-file-storage-amazon-efs/
+│   ├── README.md
+│   └── screenshots/
+└── README.md
 ```
 
 ## Documentation approach
