@@ -54,7 +54,7 @@ The DIY scheduled-scaling task was completed and documented with a daily 01:00 U
 
 Created an encrypted Amazon EFS file system in a VPC, configured mount targets in two Availability Zones, and prepared EC2 security-group access for NFS traffic on TCP port 2049. Installed the EFS mount utilities on Linux instances and used the EFS mount helper with TLS and IAM mount options. The DIY evidence shows a third EC2 instance mounting the shared file system and reading a log containing entries from another instance.
 
-The captured file-system configuration shows General Purpose performance mode, Bursting throughput mode, encryption at rest enabled, and automatic backups disabled. The screenshots demonstrate two Availability Zones with available mount targets; they do not establish mount-target coverage in a third Availability Zone.
+The captured file-system configuration shows General Purpose performance mode, Bursting throughput mode, encryption at rest enabled, and automatic backups disabled. The screenshots demonstrate two Availability Zones with available mount targets; they do not establish mount-target coverage in a third Availability Zone. The current screenshots have been visually reviewed, but masking is incomplete and some AWS resource, network, session, and host identifiers remain readable. Do not treat the images as safely redacted or publish them until fully flattened redacted copies have been checked.
 
 **Key areas:** Amazon EFS · EFS mount targets · EC2 · NFS / TCP 2049 · Linux mount helper · TLS and IAM mount options · Shared file access
 
