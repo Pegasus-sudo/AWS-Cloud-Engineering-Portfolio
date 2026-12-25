@@ -14,7 +14,7 @@ The AWS Solution Center request is to provide a managed file system that can be 
 
 The lab's DIY goal is to connect a third EC2 instance to the same file system and verify that it can access files created by another instance.
 
-![AWS Skill Builder assignment architecture](./screenshots/00-assignment-architecture.svg)
+![AWS Skill Builder assignment architecture](./screenshots/00-assignment-architecture.png)
 
 ## Objectives
 
@@ -43,8 +43,8 @@ The lab's DIY goal is to connect a third EC2 instance to the same file system an
 The EC2 inventory screenshot shows three web-server instances in the running state. A dedicated security group was configured for EFS access. Its inbound rule uses NFS over TCP port 2049 and specifies the web-server security group as the source.
 
 Evidence:
-- [EC2 instances running]([redacted evidence withheld])
-- [NFS security-group rule]([redacted evidence withheld])
+- [EC2 instances running](./screenshots/01-ec2-instances-running.png)
+- [NFS security-group rule](./screenshots/02-efs-security-group-nfs-rule.png)
 
 ### 2. Create the EFS file system
 
@@ -63,8 +63,8 @@ The review screen records these settings:
 The EFS creation workflow also shows mount targets being configured in the selected VPC subnets.
 
 Evidence:
-- [EFS mount-target configuration]([redacted evidence withheld])
-- [EFS file-system settings]([redacted evidence withheld])
+- [EFS mount-target configuration](./screenshots/03-efs-mount-target-configuration.png)
+- [EFS file-system settings](./screenshots/04-efs-file-system-settings.png)
 
 ### 3. Configure mount targets
 
@@ -76,8 +76,8 @@ The EFS network screenshots show mount targets in two Availability Zones:
 The console reports the mount-target changes as successfully submitted and both displayed mount targets as **Available**.
 
 Evidence:
-- [Mount-target configuration and network details]([redacted evidence withheld])
-- [Available mount targets in two Availability Zones]([redacted evidence withheld])
+- [Mount-target configuration](./screenshots/03-efs-mount-target-configuration.png)
+- [Available mount targets in two Availability Zones](./screenshots/06-install-efs-mount-utilities.png)
 
 ### 4. Install EFS utilities and mount the file system
 
@@ -85,7 +85,7 @@ The terminal evidence shows the Amazon EFS client utilities being installed on a
 
 The retained terminal evidence is focused on the installation and subsequent shared-file verification. A separate intermediate screenshot containing a failed shell logging command was excluded because it does not add reliable verification evidence.
 
-Evidence: [EFS mount utilities installation]([redacted evidence withheld]).
+Evidence: [EFS mount utilities installation](./screenshots/08-third-instance-shared-file-access.png).
 
 ### 5. Verify shared file access from the third instance
 
@@ -116,7 +116,7 @@ Evidence: [Third-instance shared-file access]([redacted evidence withheld]).
 - **IAM authorization:** The mount command includes the `iam` option. Ensure the instance role and EFS file-system policy grant only the required client permissions.
 - **Backups:** Automatic backups are shown as disabled in the captured configuration. Enable and test an appropriate backup policy for workloads that require recovery.
 - **Availability:** The evidence shows mount targets in two Availability Zones, not all three zones depicted in the assignment diagram. Do not claim three-AZ mount-target coverage from this evidence.
-- **Sanitization:** Before using the console and terminal screenshots in a public portfolio, redact AWS account IDs, lab/session identifiers, instance IDs, and any other environment-specific identifiers that should not be disclosed.
+- **Sanitization warning:** The currently uploaded console and terminal screenshots still visibly contain AWS account, lab/session, resource, or host identifiers. Do not share these images publicly until they have been replaced with properly flattened, pixel-redacted copies. Renaming a file does not sanitize its contents.
 - **Cost management:** Remove temporary EC2 and EFS resources when the lab is complete if they are no longer required.
 
 ## Key concepts practiced
@@ -131,4 +131,4 @@ Evidence: [Third-instance shared-file access]([redacted evidence withheld]).
 
 ## Project status
 
-**Implementation and third-instance shared-file verification documented.** The assignment architecture image is retained. Console and terminal evidence screenshots are temporarily withheld from the public folder until flattened, pixel-level redacted copies are available. The lab validation statements above describe the reviewed evidence, but should not be treated as publicly shareable screenshots at this stage.
+**Implementation and third-instance shared-file verification documented.** The selected evidence set is organized in `screenshots/`. However, the console and terminal images are not yet safe for public portfolio use because identifiers remain visible. Replace them with verified, flattened redacted copies before promoting this project publicly.
