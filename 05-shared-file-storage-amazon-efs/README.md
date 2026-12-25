@@ -77,7 +77,7 @@ The console reports the mount-target changes as successfully submitted and both 
 
 Evidence:
 - [Mount-target configuration](./screenshots/03-efs-mount-target-configuration.png)
-- [Available mount targets in two Availability Zones](./screenshots/06-install-efs-mount-utilities.png)
+- [Available mount targets in two Availability Zones](./screenshots/07-efs-mount-targets-two-availability-zones.png)
 
 ### 4. Install EFS utilities and mount the file system
 
@@ -85,7 +85,7 @@ The terminal evidence shows the Amazon EFS client utilities being installed on a
 
 The retained terminal evidence is focused on the installation and subsequent shared-file verification. A separate intermediate screenshot containing a failed shell logging command was excluded because it does not add reliable verification evidence.
 
-Evidence: [EFS mount utilities installation](./screenshots/08-third-instance-shared-file-access.png).
+Evidence: [EFS mount utilities installation](./screenshots/06-install-efs-mount-utilities.png).
 
 ### 5. Verify shared file access from the third instance
 
@@ -93,7 +93,7 @@ The DIY verification screenshot shows the third web-server instance installing/c
 
 The displayed file contains entries identifying both **site B** and **site C**. The third instance also appends its own site C entry and reads the shared file back. This is evidence that the mounted file system exposes shared file content written from another instance.
 
-Evidence: [Third-instance shared-file access]([redacted evidence withheld]).
+Evidence: [Third-instance shared-file access](./screenshots/08-third-instance-shared-file-access.png).
 
 ## Validation summary
 
